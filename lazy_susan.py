@@ -35,6 +35,7 @@ delay = 60/(steps_per_rev*rpm)
 total_steps = int(revs*steps_per_rev)
 
 #rotates 90 degrees clockwise
+#adjust multiplies by the amount of steps. adjust of 1 is 90 degree turn
 def rotate(adjust=1):
     state = 0
     set_coil(1, 0, 0, 0)
@@ -59,12 +60,13 @@ def rotate(adjust=1):
         time.sleep(delay)
     set_coil(0, 0, 0, 0)
 
+#resets back to the original position. program assumes is is around 90 degrees away
 def reset_pos():
     stop_event.clear()
-    rotate(adjust=.7)
+    rotate(adjust=.7) #makes around 60 degree normal turn
     state = 0
     set_coil(1, 0, 0, 0)
-    while not stop_event.is_set():
+    while not stop_event.is_set(): #waits until rangefinder detectes the cup
         state = (state+direction)%8
         if state == 0 and not stop_event.is_set():
             set_coil(1, 0, 0, 0)
@@ -82,5 +84,5 @@ def reset_pos():
             set_coil(0, 0, 0, 1)
         if state == 7 and not stop_event.is_set():
             set_coil(1, 0, 0, 1)
-        time.sleep(delay*2.5)
+        time.sleep(delay*2.5) #slows down to make detecting more consistent
     set_coil(0, 0, 0, 0)

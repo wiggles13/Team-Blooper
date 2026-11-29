@@ -5,7 +5,7 @@ from lazy_susan import stop_event
 
 Trig = 20   
 Echo = 21
-#ranges at which the circle(cardboard) is detected 4.07-4.8 cm. in 1000 tests rangfinder only measured less than 4cm in one
+#ranges at which cup should be detected. still needs fine tuning.
 dist_min = 1 #min distance a cup should be detected at (cm)
 dist_max = 25 #max distance a cup should be detected at (cm)
 dist_stop = 15 #distance at which cup should be stopped (cm)
@@ -18,17 +18,17 @@ GPIO.setup(Trig, GPIO.OUT, initial=GPIO.LOW)
 GPIO.setup(Echo, GPIO.IN)
 
 #only returns when range finder detects something within the specified range
-#returns error if 10 seconds pass detecting a cup.
+#returns error if 15 seconds pass before detecting a cup.
 def detect_range():
     count = 0
     start = time.perf_counter()
-    while count<3:
+    while count<3:              #waits until the cup is detected three times to prevent error
         time_dist = echo_time()
         if time_dist is not None:
             dist = time_dist*34300/2
             if dist>dist_min and dist<dist_max:
                 count+=1
-        if (time.perf_counter()-start)>15:
+        if (time.perf_counter()-start)>15: #if 15 seconds pass throws an error
             raise Exception("cup not found in 15 seconds")
         time.sleep(.6)
 
@@ -55,7 +55,7 @@ def echo_time():
     return width
 
 
-#for the lazy suzan to stop at the right spot. returns true when the cup is back at the right spot
+#needed so that the lazy suzan stops at a consistent spot. returns true when the cup is back at the right spot
 def stop_rotate():
     count = 0
     while count<1:
@@ -65,4 +65,4 @@ def stop_rotate():
             dist = time_dist*34300/2
             if dist>dist_min and dist<dist_stop:
                 count+=1
-    stop_event.set()
+    stop_event.set() #tells the stepper to stop

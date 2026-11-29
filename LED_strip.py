@@ -32,6 +32,21 @@ def change_color(color):
         pixels.fill((255, 255, 255))
         pixels.show()
 
+# swiftly changes the color through the entire rainbow
+def rainbow():
+    change_color("red")
+    time.sleep(.3)
+    change_color("orange")
+    time.sleep(.3)
+    change_color("yellow")
+    time.sleep(.3)
+    change_color("green")
+    time.sleep(.3)
+    change_color("blue")
+    time.sleep(.3)
+    change_color("purple")
+
+
 
 #clears the LED strip
 def clear():

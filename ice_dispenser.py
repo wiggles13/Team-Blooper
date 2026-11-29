@@ -15,7 +15,7 @@ GPIO.setup(A2in, GPIO.OUT)
 GPIO.setup(B1in, GPIO.OUT)
 GPIO.setup(B2in, GPIO.OUT)
 
-def set_coil(a1, b1, a2, b2):
+def set_coil(a1, b1, a2, b2): #takes one step
     GPIO.output(A1in, a1)
     GPIO.output(A2in, a2)
     GPIO.output(B1in, b1)
@@ -27,17 +27,20 @@ time_for_rotation = 2
 
 #dispenses ice- takes string as argument to determing amount of ice
 def dispense(amount):
-    
-    revs = amount
+    if amount == "str1":  #time to dispense needs to be determined experimentally
+        revs = 1
+    elif amount == "str2":
+        revs = 2
+    elif amount == "str3":
+        revs = 3    
     rpm = 1/(time_for_rotation/60)
-    
     #calculations
     delay = 60/(steps_per_rev*rpm)
     total_steps = int(revs*steps_per_rev)
 
     state = 0
     set_coil(1, 0, 0, 0)
-    for i in range(total_steps):
+    for i in range(total_steps): #rotates stepper
         state = (state+direction)%8
         if state == 0:
             set_coil(1, 0, 0, 0)

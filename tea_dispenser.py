@@ -7,9 +7,11 @@ GPIO.setup(13, GPIO.OUT)
 GPIO.setup(19, GPIO.OUT)
 GPIO.setup(26, GPIO.OUT)
 
-#dispenses tea - if we have multiple pumps will take string flavor as argument
-#takes an argument time as int
-def dispense(time, pump):
+#time for the pump to run, needs to be check experimentally
+time_dispense = 5
+
+#dispenses tea takes string flavor as argument
+def dispense(pump):
     if pump == 1:
         pin = 13
     if pump == 2:
@@ -17,5 +19,5 @@ def dispense(time, pump):
     if pump == 3:
         pin = 26
     GPIO.output(pin, GPIO.HIGH)
-    sleep(time)
+    sleep(time_dispense)
     GPIO.output(pin, GPIO.LOW)

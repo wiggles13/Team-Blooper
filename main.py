@@ -9,6 +9,7 @@ import ice_dispenser
 from time import sleep
 import threading
 
+#detects if payment happened. returns 1 on failure, returns 0 on success
 def payment():
     LED_strip.change_color()
     #try to detect a color
@@ -19,6 +20,8 @@ def payment():
         return 1 #a invalid color was detected
     return 0
 
+#runs the entire project. returns 2 if cup not detected. returns 0 on success
+#takes amount of ice, boba, and the flavor as arguments
 def main(ice, boba, flavor):
     LED_strip.change_color()
 
@@ -58,6 +61,7 @@ def main(ice, boba, flavor):
 
     motor_thread.join()
 
+    #LEDs go through rainbow for success
     LED_strip.rainbow()
     LED_strip.clear()
     return 0 # working as normal
