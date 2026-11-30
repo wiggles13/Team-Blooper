@@ -11,13 +11,17 @@ import threading
 
 #detects if payment happened. returns 1 on failure, returns 0 on success
 def payment():
-    LED_strip.change_color()
+    LED_strip.change_color("yellow")
     #try to detect a color
     try: 
         color = rgb_sensor.detect_color()
     except:
-        LED_strip.clear()
+        LED_strip.change_color("red")
+        sleep(1)
+        LED_strip.idle()
         return 1 #a invalid color was detected
+    LED_strip.change_color("green")
+    sleep(1)
     return 0
 
 #runs the entire project. returns 2 if cup not detected. returns 0 on success
@@ -62,6 +66,7 @@ def main(ice, boba, flavor):
     motor_thread.join()
 
     #LEDs go through rainbow for success
-    LED_strip.rainbow()
-    LED_strip.clear()
+    LED_strip.change_color("green")
+    sleep(1)
+    LED_strip.idle()
     return 0 # working as normal
