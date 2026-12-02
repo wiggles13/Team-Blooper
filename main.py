@@ -9,8 +9,14 @@ import ice_dispenser
 from time import sleep
 import threading
 
+motor_thread = threading.Thread(target=lazy_susan.reset_pos)
+sensor_thread = threading.Thread(target=range_finder.stop_rotate)
+LED_thread = threading.Thread(target=LED_strip.idle)
+
 #detects if payment happened. returns 1 on failure, returns 0 on success
 def payment():
+    LED_strip.stop_idle.set()
+    LED_thread.join()
     LED_strip.change_color("yellow")
     #try to detect a color
     try: 
@@ -18,7 +24,7 @@ def payment():
     except:
         LED_strip.change_color("red")
         sleep(1)
-        LED_strip.idle()
+        LED_thread.start()
         return 1 #a invalid color was detected
     LED_strip.change_color("green")
     sleep(1)
@@ -33,7 +39,7 @@ def main(ice, boba, flavor):
     try: 
         range_finder.detect_range()
     except:
-        LED_strip.clear()
+        LED_thread.start()
         return 2 # a cup wasn't detected in 20 seconds
 
     LED_strip.change_color()
@@ -57,9 +63,6 @@ def main(ice, boba, flavor):
     LED_strip.change_color()
 
     #rotates back to start
-    motor_thread = threading.Thread(target=lazy_susan.reset_pos)
-    sensor_thread = threading.Thread(target=range_finder.stop_rotate)
-
     motor_thread.start()
     sensor_thread.start()
 

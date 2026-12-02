@@ -1,7 +1,12 @@
 import board
 import neopixel
 import time
-pixels = neopixel.NeoPixel(board.D18, 30, brightness=1)
+import multiprocessing as mp
+import threading
+
+pixels = neopixel.NeoPixel(board.D18, 30, brightness=.1)
+pause_idle = threading.Event() #tells idle to pause
+stop_quick = threading.Event() #
 
 #pixels[led_number] = (0-255 R, 0-255 G, 0-255 B)  
 #pixels.show() - makes the change happen
@@ -49,16 +54,40 @@ def rainbow():
 
 #breaths through the entire circuit
 def idle():
-    while True:
+    while True: #idea use wait
+        while not pause_idle.is_set():
+            for i in range(255):
+                if pause_idle.is_set():
+                    break
+                pixels.fill((255-i, i, 0))
+                time.sleep(.01)
+            for i in range(255):
+                if pause_idle.is_set():
+                    break
+                pixels.fill((0, 255-i, i))
+                time.sleep(.01)
+            for i in range(255):
+                if pause_idle.is_set():
+                    break
+                pixels.fill((i, 0, 255-i))
+                time.sleep(.01)
+
+#breaths through the entire circuit
+def quick_rainbow():
+    while not stop_quick.is_set():
         for i in range(255):
             pixels.fill((255-i, i, 0))
-            time.sleep(.01)
+            time.sleep(.001)
         for i in range(255):
             pixels.fill((0, 255-i, i))
-            time.sleep(.01)
+            time.sleep(.001)
         for i in range(255):
             pixels.fill((i, 0, 255-i))
-            time.sleep(.01)
+            time.sleep(.001)
+
+#changes brightness takes float from 0-1, 1 is bright, 0 is off
+def change_brightness(brightness):
+    pixels.brightness = brightness
 
 
 
