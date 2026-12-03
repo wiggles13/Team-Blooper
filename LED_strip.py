@@ -7,6 +7,7 @@ import threading
 pixels = neopixel.NeoPixel(board.D18, 30, brightness=.1)
 pause_idle = threading.Event() #tells idle to pause
 pause_idle.set()
+stop_idle = threading.Event() #
 stop_quick = threading.Event() #
 
 #pixels[led_number] = (0-255 R, 0-255 G, 0-255 B)  
@@ -55,7 +56,7 @@ def rainbow():
 
 #breaths through the entire circuit
 def idle():
-    while True: 
+    while not stop_idle.is_set(): 
         while pause_idle.is_set():
             for i in range(255):
                 if not pause_idle.is_set():
@@ -98,3 +99,8 @@ def change_brightness(brightness):
 def clear():
     pixels.fill((0, 0 ,0))
     pixels.show()
+
+def clear_idle(thread):
+    stop_idle.set()
+    thread.join()
+    clear()

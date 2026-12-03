@@ -58,7 +58,7 @@ def main(input):
 
     LED_strip.change_brightness(1)
 
-    sleep(5)
+    sleep(2)
 
     #flashing stops
     LED_strip.stop_quick.set()
@@ -78,3 +78,4 @@ def main(input):
 payment(False)
 sleep(2)
 main(False)
+LED_strip.clear_idle(LED_thread2)
