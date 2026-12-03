@@ -22,13 +22,13 @@ def set_coil(a1, b1, a2, b2): #takes one step
     GPIO.output(B2in, b2)
 #intial values do not change steps_per_rev, direction 1=clockwise -1=counterclocwise
 steps_per_rev = 400
-direction = 1
+direction = -1
 time_for_rotation = 2
 
 #dispenses ice- takes string as argument to determing amount of ice
 def dispense(amount):
     if amount == "str1":  #time to dispense needs to be determined experimentally
-        revs = 1
+        revs = 5
     elif amount == "str2":
         revs = 2
     elif amount == "str3":
@@ -60,3 +60,5 @@ def dispense(amount):
             set_coil(1, 0, 0, 1)
         time.sleep(delay)
     set_coil(0, 0, 0, 0)
+
+dispense("str1")
