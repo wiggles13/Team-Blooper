@@ -9,16 +9,16 @@ LED_thread2.start()
 
 #detects if payment happened. returns 1 on failure, returns 0 on success
 def payment(input):
-    LED_strip.pause_idle.set()
+    LED_strip.pause_idle.clear()
     print("stop")
-    sleep(5)
+    sleep(2)
     LED_strip.change_color("yellow")
     sleep(2)
     #try to detect a color
     if input:
         LED_strip.change_color("red")
         sleep(1)
-        LED_strip.pause_idle.clear()
+        LED_strip.pause_idle.set()
         return 1 #a invalid color was detected
     LED_strip.change_color("green")
     sleep(1)
@@ -35,7 +35,7 @@ def main(input):
     if input:
         LED_strip.stop_quick.set()
         LED_thread.join()
-        LED_strip.pause_idle.clear()
+        LED_strip.pause_idle.set()
         return 2 # a cup wasn't detected in 20 seconds
 
     LED_strip.change_brightness(.25)
@@ -67,14 +67,14 @@ def main(input):
     LED_strip.change_color("green")
     sleep(1)
     LED_strip.change_brightness(.1)
-    LED_strip.pause_idle.clear()
+    LED_strip.pause_idle.set()
     return 0 # working as normal
 
-sleep(2)
-payment(False)
-sleep(2)
-main(True)
-sleep(2)
+#sleep(2)
+#payment(False)
+#sleep(2)
+#main(True)
+#sleep(2)
 payment(False)
 sleep(2)
 main(False)

@@ -6,6 +6,7 @@ import threading
 
 pixels = neopixel.NeoPixel(board.D18, 30, brightness=.1)
 pause_idle = threading.Event() #tells idle to pause
+pause_idle.set()
 stop_quick = threading.Event() #
 
 #pixels[led_number] = (0-255 R, 0-255 G, 0-255 B)  
@@ -54,25 +55,27 @@ def rainbow():
 
 #breaths through the entire circuit
 def idle():
-    while True: #idea use wait
-        while not pause_idle.is_set():
+    while True: 
+        while pause_idle.is_set():
             for i in range(255):
-                if pause_idle.is_set():
+                if not pause_idle.is_set():
                     break
                 pixels.fill((255-i, i, 0))
                 time.sleep(.01)
             for i in range(255):
-                if pause_idle.is_set():
+                if not pause_idle.is_set():
                     break
                 pixels.fill((0, 255-i, i))
                 time.sleep(.01)
             for i in range(255):
-                if pause_idle.is_set():
+                if not pause_idle.is_set():
                     break
                 pixels.fill((i, 0, 255-i))
                 time.sleep(.01)
+        pause_idle.wait()
 
 #breaths through the entire circuit
+#if multithreading makes this too slow, try intervals of 2,3 etc with 2x, 3x, etc sleep time
 def quick_rainbow():
     while not stop_quick.is_set():
         for i in range(255):
