@@ -27,12 +27,12 @@ time_for_rotation = 2
 
 #dispenses ice- takes string as argument to determing amount of ice
 def dispense(amount):
-    if amount == "str1":  #time to dispense needs to be determined experimentally
+    if amount == "small":  #time to dispense needs to be determined experimentally
+        revs = 3
+    elif amount == "medium":
         revs = 5
-    elif amount == "str2":
-        revs = 2
-    elif amount == "str3":
-        revs = 3    
+    elif amount == "large":
+        revs = 7   
     rpm = 1/(time_for_rotation/60)
     #calculations
     delay = 60/(steps_per_rev*rpm)
@@ -60,5 +60,3 @@ def dispense(amount):
             set_coil(1, 0, 0, 1)
         time.sleep(delay)
     set_coil(0, 0, 0, 0)
-
-dispense("str1")
