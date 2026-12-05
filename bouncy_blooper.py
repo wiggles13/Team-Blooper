@@ -77,9 +77,9 @@ TITLE = "BOUNCY BLOOPER"
 # >>> when no --duration / duration= is given.
 DEFAULT_DURATION_SECONDS = 300
 
-END_MESSAGE_SECONDS = 2.5         # how long "ALL DONE!" stays up before exit
-END_TITLE = "ALL DONE!"
-END_LINE = "Returning to the main screen..."
+END_MESSAGE_SECONDS = 5         # how long "ALL DONE!" stays up before exit
+END_TITLE = "YOU WIN!"
+END_LINE = "Returning to the order screen..."
 
 ASSET_DIR_NAME = "bouncy_blooper_assets"
 HIGH_SCORE_NAME = "bouncy_blooper_highscore.txt"
