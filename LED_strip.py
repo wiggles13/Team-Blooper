@@ -1,7 +1,14 @@
 import board
 import neopixel
 import time
-pixels = neopixel.NeoPixel(board.D18, 30, brightness=1)
+import multiprocessing as mp
+import threading
+
+pixels = neopixel.NeoPixel(board.D18, 30, brightness=.1)
+pause_idle = threading.Event() #tells idle to pause
+pause_idle.set()
+stop_idle = threading.Event() #
+stop_quick = threading.Event() #
 
 #pixels[led_number] = (0-255 R, 0-255 G, 0-255 B)  
 #pixels.show() - makes the change happen
@@ -49,16 +56,42 @@ def rainbow():
 
 #breaths through the entire circuit
 def idle():
-    while True:
+    while not stop_idle.is_set(): 
+        while pause_idle.is_set():
+            for i in range(255):
+                if not pause_idle.is_set():
+                    break
+                pixels.fill((255-i, i, 0))
+                time.sleep(.01)
+            for i in range(255):
+                if not pause_idle.is_set():
+                    break
+                pixels.fill((0, 255-i, i))
+                time.sleep(.01)
+            for i in range(255):
+                if not pause_idle.is_set():
+                    break
+                pixels.fill((i, 0, 255-i))
+                time.sleep(.01)
+        pause_idle.wait()
+
+#breaths through the entire circuit
+#if multithreading makes this too slow, try intervals of 2,3 etc with 2x, 3x, etc sleep time
+def quick_rainbow():
+    while not stop_quick.is_set():
         for i in range(255):
             pixels.fill((255-i, i, 0))
-            time.sleep(.01)
+            time.sleep(.001)
         for i in range(255):
             pixels.fill((0, 255-i, i))
-            time.sleep(.01)
+            time.sleep(.001)
         for i in range(255):
             pixels.fill((i, 0, 255-i))
-            time.sleep(.01)
+            time.sleep(.001)
+
+#changes brightness takes float from 0-1, 1 is bright, 0 is off
+def change_brightness(brightness):
+    pixels.brightness = brightness
 
 
 
@@ -66,3 +99,8 @@ def idle():
 def clear():
     pixels.fill((0, 0 ,0))
     pixels.show()
+
+def clear_idle(thread):
+    stop_idle.set()
+    thread.join()
+    clear()
