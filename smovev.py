@@ -1,4 +1,3 @@
-from kivy.uix.gridlayout import GridLayout
 from kivy.app import App
 from kivy.uix.togglebutton import ToggleButton
 from kivy.uix.button import Button
@@ -13,6 +12,9 @@ from kivy.uix.popup import Popup
 from larpmain import func as Func
 import threading
 from kivy.clock import Clock
+import LARP_strip
+# import LED_strip
+Config.set("graphics", "rotation", 180)
 
 LabelBase.register(
     name="Luna2",
@@ -67,6 +69,8 @@ class Menu(App):
         
         
     def bobaMake(self, instance, state):
+        self.stopper.set()
+        self.stopper.clear()
         if state == 'down':
             if (self.iceval != "No Selection") * (self.bobaval != "No Selection") * (self.flavval != "No Selection") != 0:
                 exitButsm = Button(text="Please Insert Card", 
@@ -172,6 +176,10 @@ class Menu(App):
             popUpFail.open()
 
     def build(self):
+        self.stopper = threading.Event()
+        idlethrd = threading.Thread(target=LARP_strip.idle, daemon=True, args=[self])
+        idlethrd.start()
+        
         self.backgrounder = FloatLayout()
 
         # Background image
@@ -374,5 +382,7 @@ if __name__ == "__main__":
     try:
         Menu().run()
     except KeyboardInterrupt:
+        pass
+    finally:
         pass
     

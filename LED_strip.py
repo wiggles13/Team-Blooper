@@ -47,6 +47,20 @@ def rainbow():
     change_color("purple")
 
 
+#breaths through the entire circuit
+def idle():
+    while True:
+        for i in range(255):
+            pixels.fill((255-i, i, 0))
+            time.sleep(.01)
+        for i in range(255):
+            pixels.fill((0, 255-i, i))
+            time.sleep(.01)
+        for i in range(255):
+            pixels.fill((i, 0, 255-i))
+            time.sleep(.01)
+
+
 
 #clears the LED strip
 def clear():
