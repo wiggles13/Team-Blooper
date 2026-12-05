@@ -78,7 +78,7 @@ TITLE = "BOUNCY BLOOPER"
 DEFAULT_DURATION_SECONDS = 300
 
 END_MESSAGE_SECONDS = 5         # how long "ALL DONE!" stays up before exit
-END_TITLE = "YOU WIN!"
+END_TITLE = "TEA DISPENSED!"
 END_LINE = "Returning to the order screen..."
 
 ASSET_DIR_NAME = "bouncy_blooper_assets"
