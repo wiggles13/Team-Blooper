@@ -9,13 +9,13 @@ GPIO.setup(26, GPIO.OUT)
 
 #dispenses tea takes string flavor as argument
 def dispense(pump):
-    if pump == 1:
+    if pump == "The Milky Way" or pump == "Lunartic Delight":
         pin = 13
         time_dispense = 60
-    if pump == 2:
+    if pump == "The Dust Storm":
         pin = 19
         time_dispense = 70
-    if pump == 3:
+    if pump == "Accretion Mix":
         pin = 26
         time_dispense = 120
     GPIO.output(pin, GPIO.HIGH)

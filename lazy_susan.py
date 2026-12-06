@@ -63,7 +63,7 @@ def rotate(adjust=1):
 #resets back to the original position. program assumes is is around 90 degrees away
 def reset_pos():
     stop_event.clear()
-    rotate(adjust=.7) #makes around 60 degree normal turn
+    rotate(adjust=1.3) #makes around 60 degree normal turn
     state = 0
     set_coil(1, 0, 0, 0)
     while not stop_event.is_set(): #waits until rangefinder detectes the cup

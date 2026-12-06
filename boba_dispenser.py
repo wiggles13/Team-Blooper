@@ -18,12 +18,14 @@ def dispense(amount):
     servo.start(start_duty_cycle) # make sure its at the correct start position
     time.sleep(.2)
     servo.stop()
-    if amount == "small":  #time to dispense needs to be determined experimentally
+    if amount == "Few Boba":  #time to dispense needs to be determined experimentally
         sleep_time = .25
-    elif amount == "medium":
+    elif amount == "Medium Boba":
         sleep_time = .4
-    elif amount == "large":
+    elif amount == "Many Boba":
         sleep_time = .5
+    elif amount == "No Boba":
+        return
     servo.start(duty_cycle)  #dispense for time determined by amount
     time.sleep(sleep_time)
     servo.stop()

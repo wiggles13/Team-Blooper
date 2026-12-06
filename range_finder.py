@@ -6,9 +6,9 @@ from lazy_susan import stop_event
 Trig = 20   
 Echo = 21
 #ranges at which cup should be detected. still needs fine tuning.
-dist_min = 1 #min distance a cup should be detected at (cm)
-dist_max = 25 #max distance a cup should be detected at (cm)
-dist_stop = 15 #distance at which cup should be stopped (cm)
+dist_min = 7 #min distance a cup should be detected at (cm)
+dist_max = 15 #max distance a cup should be detected at (cm)
+dist_stop = 10 #distance at which cup should be stopped (cm)
 Max_Echo = .025    #max reliable data point
 
 
@@ -58,11 +58,14 @@ def echo_time():
 #needed so that the lazy suzan stops at a consistent spot. returns true when the cup is back at the right spot
 def stop_rotate():
     count = 0
+    start = time.perf_counter()
     while count<1:
         time.sleep(1)
         time_dist = echo_time()
         if time_dist is not None:
             dist = time_dist*34300/2
             if dist>dist_min and dist<dist_stop:
+                count+=1
+            if start-time.perf_counter()>6.5:
                 count+=1
     stop_event.set() #tells the stepper to stop

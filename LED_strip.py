@@ -73,6 +73,8 @@ def idle():
                     break
                 pixels.fill((i, 0, 255-i))
                 time.sleep(.01)
+        if stop_idle.is_set():
+            break
         pause_idle.wait()
 
 #breaths through the entire circuit
@@ -101,6 +103,7 @@ def clear():
     pixels.show()
 
 def clear_idle(thread):
+    pause_idle.clear()
     stop_idle.set()
     thread.join()
     clear()
