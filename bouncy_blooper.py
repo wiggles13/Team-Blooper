@@ -81,7 +81,7 @@ END_MESSAGE_SECONDS = 5         # how long "ALL DONE!" stays up before exit
 END_TITLE = "TEA DISPENSED!"
 END_LINE = "Returning to the order screen..."
 
-ASSET_DIR_NAME = "bouncy_blooper_assets"
+ASSET_DIR_NAME = "assets"
 HIGH_SCORE_NAME = "bouncy_blooper_highscore.txt"
 
 FPS = 60
@@ -192,10 +192,10 @@ def cover_surface(img, W, H):
 
 def pingpong(n):
     """Frame order for a flap cycle: 3 frames -> 0,1,2,1."""
-    return list(range(n)) + list(range(n - 2, 0, -1))
+    return list(range(n))
 
 
-# --------------------------------------------------------------------------
+# -----------b---------------------------------------------------------------
 # Geometry helper
 # --------------------------------------------------------------------------
 def circle_hits_rect(cx, cy, r, rx, ry, rw, rh):
@@ -316,8 +316,6 @@ class Game:
 
         # Bird sprites: custom images if provided, else drawn once.
         self.bird_frames = self._load_bird_frames()
-        if not self.bird_frames:
-            self.bird_frames = [self._make_bird(dy) for dy in (-0.35, 0.0, 0.3)]
         self.bird_seq = pingpong(len(self.bird_frames))
         self.bird_rest_frame = len(self.bird_frames) // 2
 
@@ -379,38 +377,6 @@ class Game:
             if single is not None:
                 raw.append(single)
         return [scale_to_height(f, self.bird_r * 2) for f in raw]
-
-    def _make_bird(self, wing_dy):
-        r = self.bird_r
-        size = r * 4
-        c = size // 2
-        surf = pygame.Surface((size, size), pygame.SRCALPHA)
-        ow = max(2, r // 7)
-
-        def I(v):
-            return int(round(v))
-
-        # body
-        pygame.draw.circle(surf, OUTLINE, (c, c), r)
-        pygame.draw.circle(surf, BIRD, (c, c), r - ow)
-        # beak
-        beak = [
-            (c + I(0.60 * r), c - I(0.05 * r)),
-            (c + I(1.45 * r), c + I(0.15 * r)),
-            (c + I(0.60 * r), c + I(0.50 * r)),
-        ]
-        pygame.draw.polygon(surf, BEAK, beak)
-        pygame.draw.polygon(surf, OUTLINE, beak, max(1, ow // 2))
-        # wing
-        wing = pygame.Rect(c - I(0.90 * r), c + I(0.05 * r + wing_dy * r),
-                           I(0.95 * r), I(0.60 * r))
-        pygame.draw.ellipse(surf, WING, wing)
-        pygame.draw.ellipse(surf, OUTLINE, wing, max(1, ow // 2))
-        # eye
-        pygame.draw.circle(surf, WHITE, (c + I(0.35 * r), c - I(0.30 * r)), I(0.38 * r))
-        pygame.draw.circle(surf, OUTLINE, (c + I(0.35 * r), c - I(0.30 * r)), I(0.38 * r), max(1, ow // 2))
-        pygame.draw.circle(surf, BLACK, (c + I(0.50 * r), c - I(0.28 * r)), max(1, I(0.17 * r)))
-        return surf.convert_alpha()
 
     # ---- state -----------------------------------------------------------
     def reset(self):
@@ -609,7 +575,7 @@ class Game:
         if self.pipe_body is not None:              # custom pipe art
             if top_h > 0:
                 s.blit(self.pipe_body, (x, 0), (0, self.ground_y - top_h, w, top_h))
-            bh = self.ground_y - bot_y
+            bh = bot_y
             if bh > 0:
                 s.blit(self.pipe_body, (x, bot_y), (0, 0, w, bh))
             if self.pipe_cap_bottom is not None:
@@ -656,9 +622,9 @@ class Game:
         if self.state == STATE_START:
             angle = 0.0
         elif self.state == STATE_PLAYING:
-            angle = max(-80.0, min(30.0, -self.vel / self.H * 45.0))
+            angle = 0
         else:
-            angle = -70.0
+            angle = 0
         if self.state == STATE_OVER:
             frame = self.bird_rest_frame
         else:

@@ -8,13 +8,13 @@ from kivy.config import Config
 from kivy.core.text import LabelBase
 import time as t
 from kivy.uix.popup import Popup
-# from main import func as Func
-from larpmain import func as Func
+from main import func as Func
+# from larpmain import func as Func
 import threading
 from kivy.clock import Clock
-import LARP_strip
-# import LED_strip
-Config.set("graphics", "rotation", 180)
+# import LARP_strip
+import LED_strip
+import os, sys, subprocess
 
 LabelBase.register(
     name="Luna2",
@@ -144,6 +144,10 @@ class Menu(App):
             Clock.schedule_once(lambda dt: self.backgrounder.add_widget(self.loadingim2), 6)
             
             self.main_thread(self.iceval, self.bobaval, self.flavval)
+            
+            game = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bouncy_blooper.py")
+            print(game)
+            subprocess.run([sys.executable, game, "--duration", str(self.timers[self.flavval])])
         
     def bobaMake3(self, response):
         if response == 0:
@@ -165,6 +169,8 @@ class Menu(App):
             self.backgrounder.add_widget(self.loadingim3)
             
             Clock.schedule_once(lambda dt: self.backgrounder.remove_widget(self.loadingim3), 4)
+            self.idlethrd = threading.Thread(target=LARP_strip.idle, daemon=True, args=[self])
+            self.idlethrd.start()
             
         else:
             self.backgrounder.remove_widget(self.loadingim2)
@@ -176,6 +182,13 @@ class Menu(App):
             popUpFail.open()
 
     def build(self):
+        self.timers = {
+            "The Milky Way": 10,
+            "The Dust Storm": 70,
+            "Accretion Mix": 120,
+            "Lunartic Delight": 60
+        }
+        
         self.stopper = threading.Event()
         idlethrd = threading.Thread(target=LARP_strip.idle, daemon=True, args=[self])
         idlethrd.start()
@@ -384,5 +397,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         pass
     finally:
-        pass
+        LED_strip.clear_idle(Menu.idlethrd)
     
