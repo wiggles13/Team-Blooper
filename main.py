@@ -29,6 +29,8 @@ def payment():
 #runs the entire project. returns 2 if cup not detected. returns 0 on success
 #takes amount of ice, boba, and the flavor as arguments
 def main(ice, boba, flavor):
+    print("yay")
+    range_finder.echo_time()
     LED_strip.stop_quick.clear()
     LED_thread = threading.Thread(target=LED_strip.quick_rainbow) #make the LED quickly flash
     LED_thread.start()
@@ -51,13 +53,13 @@ def main(ice, boba, flavor):
     LED_strip.change_brightness(.5)
 
     #rotates then dispenses tea
-    lazy_susan.rotate()
+    lazy_susan.rotate(adjust=.9)
     tea_dispenser.dispense(flavor)
 
     LED_strip.change_brightness(.75)
 
     #rotates then dispenses ice
-    lazy_susan.rotate()
+    lazy_susan.rotate(adjust=.5)
     ice_dispenser.dispense(ice)
 
     LED_strip.change_brightness(1)

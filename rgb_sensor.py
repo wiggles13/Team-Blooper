@@ -18,5 +18,3 @@ def detect_color():
         if (time.perf_counter()-start)>15:
             raise Exception("no valid color detected")
         time.sleep(1)
-
-detect_color()

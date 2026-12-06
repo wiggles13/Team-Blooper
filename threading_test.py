@@ -4,13 +4,13 @@ import lazy_susan
 from time import sleep
 import threading
 
-print(range_finder.echo_time()*34300/2)
+
 lazy_susan.rotate()
-sleep(.2)
-lazy_susan.rotate()
-sleep(.2)
-lazy_susan.rotate()
-sleep(.2)
+sleep(1)
+lazy_susan.rotate(adjust=.9)
+sleep(1)
+lazy_susan.rotate(adjust=.5)
+sleep(1)
 #rotates back to start
 motor_thread = threading.Thread(target=lazy_susan.reset_pos)
 sensor_thread = threading.Thread(target=range_finder.stop_rotate)

@@ -27,12 +27,14 @@ time_for_rotation = 2
 
 #dispenses ice- takes string as argument to determing amount of ice
 def dispense(amount):
-    if amount == "small":  #time to dispense needs to be determined experimentally
+    if amount == "Low Ice":  #time to dispense needs to be determined experimentally
         revs = 3
-    elif amount == "medium":
+    elif amount == "Normal Ice":
         revs = 5
-    elif amount == "large":
+    elif amount == "Many Ice":
         revs = 7   
+    elif amount == "No Ice":
+        return
     rpm = 1/(time_for_rotation/60)
     #calculations
     delay = 60/(steps_per_rev*rpm)
