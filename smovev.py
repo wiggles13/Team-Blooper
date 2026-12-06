@@ -21,7 +21,7 @@ LabelBase.register(
     fn_regular="fonts/LunaLuna-lRz5.ttf"
 )
 
-# Config.set('graphics', 'show_cursor', '0')
+Config.set('graphics', 'show_cursor', '0')
 Config.set('graphics', 'width', '720')
 Config.set('graphics', 'height', '1280')
 Config.set('graphics', 'borderless', '1')
@@ -144,10 +144,11 @@ class Menu(App):
             Clock.schedule_once(lambda dt: self.backgrounder.add_widget(self.loadingim2), 6)
             
             self.main_thread(self.iceval, self.bobaval, self.flavval)
-            
+
+            timetot = self.timers[self.flavval] + self.timers[self.bobaval] + self.timers[self.iceval]
             game = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bouncy_blooper.py")
             print(game)
-            subprocess.run([sys.executable, game, "--duration", str(self.timers[self.flavval])])
+            subprocess.run([sys.executable, game, "--duration", str(timetot)])
         
     def bobaMake3(self, response):
         if response == 0:
@@ -169,7 +170,7 @@ class Menu(App):
             self.backgrounder.add_widget(self.loadingim3)
             
             Clock.schedule_once(lambda dt: self.backgrounder.remove_widget(self.loadingim3), 4)
-            self.idlethrd = threading.Thread(target=LARP_strip.idle, daemon=True, args=[self])
+            self.idlethrd = threading.Thread(target=LED_strip.idle, daemon=True, args=[])
             self.idlethrd.start()
             
         else:
@@ -181,16 +182,28 @@ class Menu(App):
             exitButFail.bind(on_release=popUpFail.dismiss)
             popUpFail.open()
 
+    def closing(self, instance):
+        LED_strip.clear_idle(self.idlethrd)
+        App.get_running_app().stop()
+
     def build(self):
         self.timers = {
-            "The Milky Way": 10,
-            "The Dust Storm": 70,
+            "The Milky Way": 65,
+            "The Dust Storm": 75,
             "Accretion Mix": 120,
-            "Lunartic Delight": 60
+            "Lunartic Delight": 65,
+            "No Boba": 0,
+            "Few Boba": 0.25,
+            "Medium Boba": 0.4,
+            "Many Boba": 0.5,
+            "No Ice": 0,
+            "Low Ice": 6,
+            "Normal Ice": 10,
+            "Many Ice":14
         }
         
         self.stopper = threading.Event()
-        idlethrd = threading.Thread(target=LARP_strip.idle, daemon=True, args=[self])
+        idlethrd = threading.Thread(target=LED_strip.idle, daemon=True, args=[])
         idlethrd.start()
         
         self.backgrounder = FloatLayout()
@@ -377,7 +390,7 @@ class Menu(App):
         
         exitBut = Button(text="x", size_hint=(None, None),
                                         size=(24, 24), pos_hint={'center_x': 0.92, 'center_y': 0.97}) 
-        exitBut.bind(on_release=lambda instance: App.get_running_app().stop())
+        exitBut.bind(on_release=self.closing)
         
         lockBut = Button(text="Selection Lock", size_hint=(None, None),
                          size=(160, 160), pos_hint={'center_x': 615/720, 'center_y': 0.225})
@@ -397,5 +410,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         pass
     finally:
-        LED_strip.clear_idle(Menu.idlethrd)
+        pass
     
