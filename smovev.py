@@ -9,12 +9,11 @@ from kivy.core.text import LabelBase
 import time as t
 from kivy.uix.popup import Popup
 from main import func as Func
-# from larpmain import func as Func
+# from larpmain import func as Func # Unconnected hardware testing code
 import threading
 from kivy.clock import Clock
-# import LARP_strip
+# import LARP_strip # Unconnected hardware testing code
 import LED_strip
-import os, sys, subprocess
 
 LabelBase.register(
     name="Luna2",
@@ -51,7 +50,6 @@ class Menu(App):
         
     def cr(self):
         readResp = Func.payment()
-        print("fin", flush=True)
         Clock.schedule_once(lambda dt: self.bobaMake2(readResp))
     
     def cr_thread(self):
@@ -60,7 +58,6 @@ class Menu(App):
           
     def main(self, ice, boba, flavor):
         mainResp = Func.main(ice, boba, flavor)
-        print("fin", flush=True)
         Clock.schedule_once(lambda dt: self.bobaMake3(mainResp))
     
     def main_thread(self, ice, boba, flavor):
@@ -103,7 +100,7 @@ class Menu(App):
             popUpNP.open()
         
         else:
-            exitButMake = Button(text="Payment Recieved! Making Boba...", 
+            exitButMake = Button(text="Payment Recieved! Please place cup...", 
                             font_name="Luna2",
                             font_size="40sp") 
             popUpMake = Popup(title='Status', pos_hint={'center_x': 0.5, 'center_y': 0.5}, size_hint= (None, None), size=(800, 200), content=exitButMake)
@@ -144,11 +141,6 @@ class Menu(App):
             Clock.schedule_once(lambda dt: self.backgrounder.add_widget(self.loadingim2), 6)
             
             self.main_thread(self.iceval, self.bobaval, self.flavval)
-
-            timetot = self.timers[self.flavval] + self.timers[self.bobaval] + self.timers[self.iceval]
-            game = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bouncy_blooper.py")
-            print(game)
-            subprocess.run([sys.executable, game, "--duration", str(timetot)])
         
     def bobaMake3(self, response):
         if response == 0:
@@ -187,21 +179,6 @@ class Menu(App):
         App.get_running_app().stop()
 
     def build(self):
-        self.timers = {
-            "The Milky Way": 75,
-            "The Dust Storm": 65,
-            "Accretion Mix": 120,
-            "Lunartic Delight": 65,
-            "No Boba": 0,
-            "Few Boba": 0.25,
-            "Medium Boba": 0.4,
-            "Many Boba": 0.5,
-            "No Ice": 0,
-            "Low Ice": 6,
-            "Normal Ice": 10,
-            "Many Ice":14
-        }
-        
         self.stopper = threading.Event()
         idlethrd = threading.Thread(target=LED_strip.idle, daemon=True, args=[])
         idlethrd.start()

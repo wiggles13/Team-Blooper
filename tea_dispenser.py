@@ -1,5 +1,6 @@
 import RPi.GPIO as GPIO
 from time import sleep
+import sys, os, subprocess
 
 GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
@@ -19,5 +20,6 @@ def dispense(pump):
         pin = 26
         time_dispense = 120
     GPIO.output(pin, GPIO.HIGH)
-    sleep(time_dispense)
+    game = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bouncy_blooper.py")
+    subprocess.run([sys.executable, game, "--duration", str(time_dispense)])
     GPIO.output(pin, GPIO.LOW)
