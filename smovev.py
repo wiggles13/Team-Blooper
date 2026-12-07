@@ -392,15 +392,11 @@ class Menu(App):
                                         size=(24, 24), pos_hint={'center_x': 0.92, 'center_y': 0.97}) 
         exitBut.bind(on_release=self.closing)
         
-        lockBut = Button(text="Selection Lock", size_hint=(None, None),
-                         size=(160, 160), pos_hint={'center_x': 615/720, 'center_y': 0.225})
-        
         self.backgrounder.add_widget(self.icelabel)
         self.backgrounder.add_widget(self.sizelabel)
         self.backgrounder.add_widget(self.bobalabel)
         self.backgrounder.add_widget(submitBut)
         self.backgrounder.add_widget(exitBut)
-        self.backgrounder.add_widget(lockBut)
 
         return self.backgrounder
 
