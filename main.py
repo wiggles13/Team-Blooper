@@ -51,19 +51,19 @@ class func:
         lazy_susan.rotate()
         boba_dispenser.dispense(boba)
 
-        LED_strip.change_brightness(.5)
+        LED_strip.change_brightness(.1)
 
         #rotates then dispenses tea
         lazy_susan.rotate(adjust=.9)
         tea_dispenser.dispense(flavor)
 
-        LED_strip.change_brightness(.75)
+        LED_strip.change_brightness(.25)
 
         #rotates then dispenses ice
         lazy_susan.rotate(adjust=.5)
         ice_dispenser.dispense(ice)
 
-        LED_strip.change_brightness(1)
+        LED_strip.change_brightness(0.25)
 
         #rotates back to start
         motor_thread = threading.Thread(target=lazy_susan.reset_pos)
