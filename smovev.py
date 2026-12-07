@@ -188,8 +188,8 @@ class Menu(App):
 
     def build(self):
         self.timers = {
-            "The Milky Way": 65,
-            "The Dust Storm": 75,
+            "The Milky Way": 75,
+            "The Dust Storm": 65,
             "Accretion Mix": 120,
             "Lunartic Delight": 65,
             "No Boba": 0,
