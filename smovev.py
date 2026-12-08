@@ -131,14 +131,27 @@ class Menu(App):
                             anim_delay= 1 / 10,
                             pos_hint={'center_x': 0.5, 'center_y': 0.13},
                             size_hint= (None, None), size=(533, 75))
-            
+            self.timers = {
+                "The Dust Storm": 61.5,
+                "The Milky Way": 71.5,
+                "Accretion Mix": 121.5,
+                "Lunartic Delight": 61.5,
+                "No Boba": 1.5,
+                "Few Boba": 1.75,
+                "Medium Boba": 1.9,
+                "Many Boba": 2,
+                "No Ice": 1.5,
+                "Low Ice": 7.5,
+                "Normal Ice": 11.5,
+                "Many Ice":15.5
+                }
             self.backgrounder.add_widget(self.loadingim)
                         
-            Clock.schedule_once(lambda dt: self.backgrounder.remove_widget(self.loadingim), 3)
-            Clock.schedule_once(lambda dt: self.backgrounder.add_widget(self.loadingim1), 3)
+            Clock.schedule_once(lambda dt: self.backgrounder.remove_widget(self.loadingim), self.timers[self.bobaval])
+            Clock.schedule_once(lambda dt: self.backgrounder.add_widget(self.loadingim1), self.timers[self.bobaval])
             
-            Clock.schedule_once(lambda dt: self.backgrounder.remove_widget(self.loadingim1), 6)
-            Clock.schedule_once(lambda dt: self.backgrounder.add_widget(self.loadingim2), 6)
+            Clock.schedule_once(lambda dt: self.backgrounder.remove_widget(self.loadingim1), self.timers[self.flavval])
+            Clock.schedule_once(lambda dt: self.backgrounder.add_widget(self.loadingim2), self.timers[self.flavval])
             
             self.main_thread(self.iceval, self.bobaval, self.flavval)
         
